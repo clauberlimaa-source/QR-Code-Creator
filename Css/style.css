@@ -1,0 +1,99 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 1010px;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    gap: 40px; /* espaço entre o formulário e o QR */
+    align-items: center;
+}
+
+.container .content {
+    width: 456px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.container .content .title {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.container .content input {
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #0000008b;
+    outline: none;
+    font-size: 24px;
+}
+
+.container .content button {
+    width: 185px;
+    padding: 10px;
+    background-color: #000000;
+    color: #fff;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.container .content button:hover {
+    background-color: #333;
+}
+
+.qr-code {
+    display: none;
+}
+
+.display-hidden{
+    display: flex;
+    flex-direction: column;
+}
+
+.container .qr-code .box {
+    padding: 60px;
+    border: 1px solid #000000;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.container .qr-code a {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background 0.3s;
+}
+
+.container .qr-code a:hover {
+    background-color: #333;       /* mesmo efeito de hover do botão */
+}
+
+
+
+
