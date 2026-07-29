@@ -10,15 +10,15 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
-}
+    background-color: #f5f5f5;
 
-.container {
-    width: 1010px;
-    justify-content: space-between;
-    align-items: center;
+.container {    
+    max-width: 900px; 
     display: flex;
-    gap: 40px; /* espaço entre o formulário e o QR */
     align-items: center;
+    justify-content: center; /* Centraliza o conteúdo inicial na tela */
+    gap: 60px;
+    transition: all 0.5s ease-in-out; /* Faz a mudança de lugar ser suave e animada */
 }
 
 .container .content {
@@ -26,6 +26,15 @@ body {
     display: flex;
     flex-direction: column;
     gap: 40px;
+    flex-shrink: 0; /* Impede que o formulário amasse quando o QR Code aparecer */
+}
+}
+/* Garante que o QR Code não quebre o layout ao aparecer */
+.qr-code {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .container .content .title {
@@ -58,11 +67,21 @@ body {
     background-color: #333;
 }
 
-.qr-code {
-    display: none;
+.botoes {
+    display: flex;
+    gap: 10px;
 }
 
-.display-hidden{
+#limpar { display: none; } 
+
+.qr-code {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    
+}
+ 
+.display-hidden {
     display: flex;
     flex-direction: column;
 }

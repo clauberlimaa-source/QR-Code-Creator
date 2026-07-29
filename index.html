@@ -14,15 +14,22 @@
                 <p>Cole uma URL ou insira um texto para criar um código QR</p>
             </div>
             <input id="campo-qr" type="text" placeholder="Enter text or url">
-            <button id="gerar-qr">Gerar Código QR</button>
+            
+            <div class="botoes">
+            <button id="gerar-qr">Gerar Código QR</button>            
+            <button id="limpar">Limpar</button>
+            </div>
 
         </div>
         <div class="qr-code">
             <div class="box">
-            <img src="./qr-code.svg" alt="">
             </div>
-            <a href="">Download</a>
+            <a id="download" download="qrcode.png">Download</a>
         </div>
     </div>
- </body>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="./jss/script.js"></script>
+</body>
 </html>
