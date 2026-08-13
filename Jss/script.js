@@ -1,72 +1,97 @@
-// SELEÇÃO DOS ELEMENTOS DOM
-let btnGerar = document.querySelector("#gerar-qr"); // Seleciona o botão que tem o id="gerar-qr" e guarda na variável btnGerar. É ele que o usuário vai clicar para criar o QR Code.
-let box = document.querySelector(".box"); // Seleciona o elemento HTML com a classe box. É dentro dele (um <div>) que a biblioteca de QR Code vai desenhar a imagem ou o canvas
-let divQrCode = document.querySelector(".qr-code"); // Seleciona o elemento HTML com a classe qr-code
+document.addEventListener('DOMContentLoaded', function() {
 
+    // Seleciona os elementos (usando classes/IDs conforme seu HTML)
+    const campoQr = document.querySelector('#campo-qr');
+    const btnGerar = document.querySelector('#gerar-qr');
+    const btnLimpar = document.querySelector('#limpar');
+    const box = document.querySelector('.box');            // É classe, não ID!
+    const divQrCode = document.querySelector('.qr-code');   // A div pai
+    const downloadLink = document.querySelector('#download');
 
-divQrCode.style.display = "none";  // <--- LINHA CRUCIAL define o estilo display da divQrCode como none, fazendo com que ela fique invisível assim que a página carrega.
-
-// FUNÇÃO PARA GERAR O QRCODE
-function gerarCodigoQr() {
-    let campoQr = document.querySelector("#campo-qr").value.trim(); // seleciona o que foi digitado no campo qr, e guarda na variavel campo-qr, retira os espacos (trim)
-
-    btnLimpar.style.display = "inline-block"; //apagar o Digite um texto ou URL
-
-    if (campoQr === "") {
-        alert("Digite um texto ou URL!"); // se o campo for vazio dar um alerta
+    // Verifica se os elementos existem
+    if (!box) {
+        console.error('Elemento .box não encontrado!');
         return;
     }
 
-    // Limpa a box
-    box.innerHTML = "";
+    // ========== FUNÇÃO GERAR ==========
+    function gerarCodigoQr() {
+        const texto = campoQr.value.trim();
 
-    // Gera o QR Code na box
-    new QRCode(box, {
-        text: campoQr,
-        width: 200,
-        height: 200,
+        if (texto === '') {
+            alert('Digite um texto ou URL!');
+            return;
+        }
+
+        // Limpa a box
+        box.innerHTML = '';
+
+        // Gera o QR Code (biblioteca QRCode)
+        try {
+            new QRCode(box, {
+                text: texto,
+                width: 200,
+                height: 200
+            });
+        } catch (e) {
+            console.error('Erro ao gerar QR:', e);
+            alert('Erro ao gerar QR Code. Verifique a biblioteca.');
+            return;
+        }
+
+        // Exibe a div .qr-code (que contém o box e o download)
+        if (divQrCode) {
+            divQrCode.style.display = 'flex'; // ou 'block', conforme seu CSS
+        }
+
+        // Mostra o botão limpar
+        if (btnLimpar) {
+            btnLimpar.style.display = 'inline-block';
+        }
+
+        // Configura o link de download após a imagem ser inserida
+        setTimeout(() => {
+            const img = box.querySelector('img');
+            if (img && downloadLink) {
+                downloadLink.href = img.src;
+                downloadLink.download = 'qrcode.png';
+                downloadLink.style.display = 'inline-block';
+            }
+        }, 100);
+
+        console.log('QR gerado para:', texto);
+    }
+
+    // ========== FUNÇÃO LIMPAR ==========
+    function limparInput() {
+        campoQr.value = '';
+        box.innerHTML = '';
+        if (divQrCode) {
+            divQrCode.style.display = 'none'; // esconde a div
+        }
+        if (downloadLink) {
+            downloadLink.href = '#';
+            downloadLink.style.display = 'none';
+        }
+        if (btnLimpar) {
+            btnLimpar.style.display = 'none';
+        }
+    }
+
+    // ========== EVENT LISTENERS ==========
+    btnGerar.addEventListener('click', gerarCodigoQr);
+    btnLimpar.addEventListener('click', limparInput);
+
+    // Opção: Enter no campo
+    campoQr.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            gerarCodigoQr();
+        }
     });
 
-    setTimeout(() => {
-    const img = box.querySelector("img");
-    const download = document.querySelector("#download");
-    if (img && download) {
-        download.href = img.src;
-        download.download = "qrcode.png";
-        download.style.display = "inline-block"; // se estiver oculto
-    }
-}, 100);
+    // Inicializa com o botão limpar oculto e .qr-code oculto
+    if (btnLimpar) btnLimpar.style.display = 'none';
+    if (divQrCode) divQrCode.style.display = 'none';
+    if (downloadLink) downloadLink.style.display = 'none';
 
-    // ⬇️ DEPOIS DE GERAR, MOSTRA A DIV
-    divQrCode.style.display = "flex"; // ou "block", como preferir
-
-    
-
-    console.log("QR Code gerado para:", campoQr);
-}
-
-    function limparinp() {
-    document.getElementById('campo-qr').value = "";
-    box.innerHTML = "";
-    divQrCode.style.display = "none";
-    
-    const download = document.querySelector("#download");
-    if (download) download.href = "#";
-    
-    btnLimpar.style.display = "none";
-}
-
-btnGerar.addEventListener("click", gerarCodigoQr);
-
-let btnLimpar = document.querySelector("#limpar");
-
-btnLimpar.addEventListener('click', limparinp);
-
-
-
-
-
-
-
-
-
+});
